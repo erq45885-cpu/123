@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="一个轻量的个人小工具网站，集成待办、番茄钟、灵感笔记、单位换算和密码生成。"
+    />
+    <title>小宇宙工具箱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="小宇宙工具箱首页">
+          <span class="brand__mark">✦</span>
+          <span>小宇宙工具箱</span>
+        </a>
+        <div class="nav__links">
+          <a href="#todo">待办</a>
+          <a href="#focus">番茄钟</a>
+          <a href="#notes">笔记</a>
+          <a href="#convert">换算</a>
+        </div>
+      </nav>
+
+      <section id="top" class="hero__content">
+        <p class="eyebrow">Personal Utility Hub</p>
+        <h1>把日常琐事，收进一个干净好用的小站。</h1>
+        <p class="hero__lead">
+          待办清单、专注计时、灵感速记、单位换算、密码生成——所有数据都保存在你的浏览器本地，打开即用。
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#tools">开始使用</a>
+          <a class="button button--ghost" href="#privacy">了解隐私</a>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="stats" aria-label="今日概览">
+        <article>
+          <span id="todayDate">--</span>
+          <strong>今天</strong>
+        </article>
+        <article>
+          <span id="taskCount">0</span>
+          <strong>未完成任务</strong>
+        </article>
+        <article>
+          <span id="noteCount">0</span>
+          <strong>条灵感笔记</strong>
+        </article>
+      </section>
+
+      <section id="tools" class="tool-grid" aria-label="工具列表">
+        <article id="todo" class="card card--large">
+          <div class="card__header">
+            <div>
+              <p class="eyebrow">Checklist</p>
+              <h2>今日待办</h2>
+            </div>
+            <button class="icon-button" id="clearDone" type="button">清理完成</button>
+          </div>
+          <form class="inline-form" id="todoForm">
+            <input id="todoInput" type="text" placeholder="例如：整理周计划" autocomplete="off" />
+            <button type="submit">添加</button>
+          </form>
+          <ul class="todo-list" id="todoList" aria-live="polite"></ul>
+        </article>
+
+        <article id="focus" class="card">
+          <p class="eyebrow">Focus Timer</p>
+          <h2>番茄专注</h2>
+          <div class="timer" id="timerDisplay">25:00</div>
+          <div class="timer__controls">
+            <button id="startTimer" type="button">开始</button>
+            <button id="pauseTimer" type="button">暂停</button>
+            <button id="resetTimer" type="button">重置</button>
+          </div>
+          <label class="field">
+            专注分钟
+            <input id="focusMinutes" type="number" min="1" max="120" value="25" />
+          </label>
+        </article>
+
+        <article id="notes" class="card card--large">
+          <div class="card__header">
+            <div>
+              <p class="eyebrow">Quick Notes</p>
+              <h2>灵感速记</h2>
+            </div>
+            <button class="icon-button" id="saveNote" type="button">保存笔记</button>
+          </div>
+          <textarea id="noteInput" rows="5" placeholder="记录一个突然冒出来的想法……"></textarea>
+          <div class="notes" id="notesList"></div>
+        </article>
+
+        <article id="convert" class="card">
+          <p class="eyebrow">Converter</p>
+          <h2>长度换算</h2>
+          <label class="field">
+            数值
+            <input id="convertValue" type="number" min="0" step="0.01" value="1" />
+          </label>
+          <label class="field">
+            从
+            <select id="convertFrom">
+              <option value="m">米 m</option>
+              <option value="cm">厘米 cm</option>
+              <option value="km">千米 km</option>
+              <option value="in">英寸 in</option>
+              <option value="ft">英尺 ft</option>
+            </select>
+          </label>
+          <label class="field">
+            到
+            <select id="convertTo">
+              <option value="cm">厘米 cm</option>
+              <option value="m">米 m</option>
+              <option value="km">千米 km</option>
+              <option value="in">英寸 in</option>
+              <option value="ft">英尺 ft</option>
+            </select>
+          </label>
+          <output class="result" id="convertResult">100 cm</output>
+        </article>
+
+        <article class="card">
+          <p class="eyebrow">Password</p>
+          <h2>随机密码</h2>
+          <label class="field">
+            长度
+            <input id="passwordLength" type="range" min="8" max="32" value="16" />
+          </label>
+          <p class="range-label"><span id="passwordLengthText">16</span> 位字符</p>
+          <button id="generatePassword" type="button">生成安全密码</button>
+          <output class="result result--mono" id="passwordResult">点击生成</output>
+        </article>
+      </section>
+
+      <section id="privacy" class="privacy card">
+        <p class="eyebrow">Privacy First</p>
+        <h2>默认本地保存</h2>
+        <p>
+          待办和笔记使用浏览器 localStorage 保存，不需要登录，也不会上传到服务器。清空浏览器数据后，本地内容也会随之删除。
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made for everyday focus · <span id="year"></span></p>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
